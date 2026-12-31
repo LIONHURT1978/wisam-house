@@ -1,0 +1,6 @@
+{
+  "name": "معمار العراق - تصميم المنازل وحساب الكلفة",
+  "description": "منصة هندسية شاملة لتصميم المخططات السكنية في العراق وحساب الكلفة التفصيلية مع تعديل أسعار المواد وأجور العمل ودليل مراحل البناء الكامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
