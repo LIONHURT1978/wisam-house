@@ -12,6 +12,7 @@ const NAV_ITEMS: { id: AppTab; label: string }[] = [
   { id: 'designer', label: 'مصمم المخطط' },
   { id: 'calculator', label: 'حاسبة التكاليف' },
   { id: 'guide', label: 'مراحل البناء' },
+  { id: 'about', label: 'عن المنصة' },
 ];
 
 export function Header({ activeTab, onSelectTab, onOpenPrint }: HeaderProps) {

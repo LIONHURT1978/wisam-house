@@ -1,4 +1,4 @@
-export type AppTab = 'overview' | 'designer' | 'calculator' | 'guide';
+export type AppTab = 'overview' | 'designer' | 'calculator' | 'guide' | 'about';
 
 export type CurrencyMode = 'IQD' | 'USD';
 

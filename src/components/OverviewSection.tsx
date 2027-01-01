@@ -15,6 +15,7 @@ import type {
   SavedProjectSummary,
 } from '../types/project';
 import { formatMoney, formatNumber, type ProjectMetrics } from '../utils/costEngine';
+import { TemplatesCatalog } from './TemplatesCatalog';
 
 interface OverviewSectionProps {
   config: ProjectConfig;
@@ -263,19 +264,27 @@ export function OverviewSection({
       <section className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
           <div>
-            <h2 className="font-display text-2xl font-bold text-ink">نماذج وتصاميم منازل عراقية جاهزة</h2>
+            <h2 className="font-display text-2xl font-bold text-ink">نماذج وتصاميم منازل عراقية مميزة</h2>
             <p className="text-sm text-ink-muted mt-1">
-              اختر نموذجاً قريباً من مساحة أرضك لتحميل مخططه الكامل وأسعاره إلى المصمم والحاسبة.
+              اختر نموذجاً جاهزاً أو تصفح المكتبة الكاملة أدناه التي تضم 104 تصاميم مختلفة.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('guide')}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover cursor-pointer"
-          >
-            <span>تصفح دليل مراحل البناء</span>
-            <ArrowLeft className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-4">
+            <a
+              href="#templates-library"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover cursor-pointer"
+            >
+              <span>تصفح 104 تصاميم</span>
+              <ArrowLeft className="w-4 h-4" />
+            </a>
+            <button
+              type="button"
+              onClick={() => onNavigate('guide')}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink cursor-pointer"
+            >
+              <span>دليل مراحل البناء</span>
+            </button>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -324,6 +333,15 @@ export function OverviewSection({
             );
           })}
         </div>
+      </section>
+
+      {/* Full Searchable Library of 104 Iraqi House Designs */}
+      <section id="templates-library" className="scroll-mt-20 pt-2">
+        <TemplatesCatalog
+          config={config}
+          currency={currency}
+          onApplyTemplate={onApplyTemplate}
+        />
       </section>
 
       {/* Saved Projects List (from localStorage) */}

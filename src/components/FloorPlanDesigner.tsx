@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { Calculator, LayoutGrid, Plus, Trash2 } from 'lucide-react';
+import { FolderOpen, Calculator, LayoutGrid, Plus, Trash2 } from 'lucide-react';
 import {
   FOUNDATION_TYPES,
   GOVERNORATES,
@@ -9,12 +9,14 @@ import {
 import type {
   CurrencyMode,
   FoundationType,
+  HouseTemplate,
   ProjectConfig,
   Room,
   RoomType,
   WallMaterialType,
 } from '../types/project';
 import { formatMoney, formatNumber, type ProjectMetrics } from '../utils/costEngine';
+import { TemplatesCatalog } from './TemplatesCatalog';
 
 interface FloorPlanDesignerProps {
   config: ProjectConfig;
@@ -22,6 +24,7 @@ interface FloorPlanDesignerProps {
   currency: CurrencyMode;
   onUpdateConfig: (patch: Partial<ProjectConfig>) => void;
   onGoToCalculator: () => void;
+  onApplyTemplate?: (template: HouseTemplate) => void;
 }
 
 const SNAP = 0.5; // 0.5 meter grid snap
@@ -40,7 +43,9 @@ export function FloorPlanDesigner({
   currency,
   onUpdateConfig,
   onGoToCalculator,
+  onApplyTemplate,
 }: FloorPlanDesignerProps) {
+  const [showLibrary, setShowLibrary] = useState(false);
   const [activeFloor, setActiveFloor] = useState<number>(0);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(
     config.rooms.find((r) => r.floor === 0)?.id ?? null
@@ -221,6 +226,16 @@ export function FloorPlanDesigner({
               {formatMoney(metrics.grandTotalIqd, currency, config.exchangeRate)}
             </p>
           </div>
+          {onApplyTemplate && (
+            <button
+              type="button"
+              onClick={() => setShowLibrary((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-ink bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <FolderOpen className="w-3.5 h-3.5" />
+              <span>{showLibrary ? 'إخفاء المكتبة' : 'تبديل التصميم (104)'}</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onGoToCalculator}
@@ -231,6 +246,20 @@ export function FloorPlanDesigner({
           </button>
         </div>
       </div>
+
+      {showLibrary && onApplyTemplate && (
+        <div className="bg-slate-50 border border-line rounded-xl p-4 sm:p-6">
+          <TemplatesCatalog
+            config={config}
+            currency={currency}
+            onApplyTemplate={(tpl) => {
+              onApplyTemplate(tpl);
+              setShowLibrary(false);
+            }}
+            onClose={() => setShowLibrary(false)}
+          />
+        </div>
+      )}
 
       {/* Main Workspace Grid */}
       <div className="grid lg:grid-cols-12 gap-6 items-start">

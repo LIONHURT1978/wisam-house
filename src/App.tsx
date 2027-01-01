@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
+import { AboutSection } from './components/AboutSection';
 import { ConstructionGuide } from './components/ConstructionGuide';
 import { CostCalculator } from './components/CostCalculator';
 import { FloorPlanDesigner } from './components/FloorPlanDesigner';
@@ -319,6 +320,7 @@ export default function App() {
             currency={currency}
             onUpdateConfig={handleUpdateConfig}
             onGoToCalculator={() => handleSelectTab('calculator')}
+            onApplyTemplate={handleApplyTemplate}
           />
         )}
 
@@ -345,6 +347,10 @@ export default function App() {
             currency={currency}
             onToggleTask={handleToggleGuideTask}
           />
+        )}
+
+        {activeTab === 'about' && (
+          <AboutSection onNavigate={handleSelectTab} />
         )}
       </main>
 
@@ -377,6 +383,13 @@ export default function App() {
               className="hover:text-ink transition-colors cursor-pointer"
             >
               مراحل البناء
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectTab('about')}
+              className="hover:text-ink transition-colors cursor-pointer"
+            >
+              عن المنصة
             </button>
           </div>
         </div>
